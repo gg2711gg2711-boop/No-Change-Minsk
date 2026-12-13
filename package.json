@@ -1,0 +1,36 @@
+{
+  "name": "no-change-minsk",
+  "version": "1.0.0",
+  "description": "Сдачи не будет: Минск. Зимняя история в трёх главах",
+  "author": "No Change Minsk",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "build": "esbuild core/game.js --bundle --format=iife --outfile=client/game.js --minify",
+    "web": "npm run build && node web.js",
+    "postinstall": "install-electron",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "by.minsk.nochange",
+    "productName": "Сдачи не будет Минск",
+    "artifactName": "Minsk-${version}-${arch}.${ext}",
+    "files": ["main.js", "preload.cjs", "storage.js", "core/save.js", "core/story.js", "client/*"],
+    "win": { "target": "portable" }
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "three": "0.187.0"
+  },
+  "overrides": { "tar": "8.1.8" }
+}
